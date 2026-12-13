@@ -42,11 +42,12 @@ NGINX публикует TCP/443 на хосте. Если этот порт у�
 
 ## Настройка
 
-1. Клонируйте репозиторий и перейдите в его каталог:
+1. Клонируйте репозиторий в `/opt/remnapage` и перейдите в каталог проекта:
 
    ```sh
-   git clone https://github.com/thekhabaroff/remnapage.git
-   cd remnapage
+   sudo install -d -o "$(id -un)" -g "$(id -gn)" /opt/remnapage
+   git clone https://github.com/thekhabaroff/remnapage.git /opt/remnapage
+   cd /opt/remnapage
    ```
 
 2. Запустите скрипт настройки и старта:
