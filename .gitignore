@@ -1,0 +1,11 @@
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+*.swp
+*.tmp
+*.bak
+.superpowers/
