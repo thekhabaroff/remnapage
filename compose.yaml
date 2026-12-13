@@ -1,0 +1,100 @@
+name: "${COMPOSE_PROJECT_NAME:-remnawave-subscription-page}"
+
+services:
+  subscription-page:
+    image: remnawave/subscription-page:latest
+    restart: unless-stopped
+    environment:
+      APP_PORT: "${APP_PORT:-3010}"
+      REMNAWAVE_PANEL_URL: "${REMNAWAVE_PANEL_URL:?Set REMNAWAVE_PANEL_URL in .env}"
+      REMNAWAVE_API_TOKEN: "${REMNAWAVE_API_TOKEN:?Set REMNAWAVE_API_TOKEN in .env}"
+      TRUST_PROXY: "${TRUST_PROXY:-1}"
+      CUSTOM_SUB_PREFIX: "${CUSTOM_SUB_PREFIX:-}"
+    expose:
+      - "${APP_PORT:-3010}"
+    networks:
+      - page
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "--max-time", "2", "http://127.0.0.1:${APP_PORT:-3010}/internal/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  api:
+    image: node:latest
+    restart: unless-stopped
+    command:
+      - sh
+      - -ec
+      - |
+        if ! command -v ping >/dev/null 2>&1; then
+          apt-get update
+          apt-get install -y --no-install-recommends iputils-ping
+          rm -rf /var/lib/apt/lists/*
+        fi
+        exec node /app/api.cjs
+    environment:
+      REMNAWAVE_PANEL_URL: "${REMNAWAVE_PANEL_URL:?Set REMNAWAVE_PANEL_URL in .env}"
+      REMNAWAVE_API_TOKEN: "${REMNAWAVE_API_TOKEN:?Set REMNAWAVE_API_TOKEN in .env}"
+    expose:
+      - "3011"
+    volumes:
+      - ./api.cjs:/app/api.cjs:ro
+    networks:
+      - page
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3011/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+  subpage-theme:
+    image: nginx:latest
+    restart: unless-stopped
+    environment:
+      APP_PORT: "${APP_PORT:-3010}"
+      SUB_PUBLIC_DOMAIN: "${SUB_PUBLIC_DOMAIN:?Set SUB_PUBLIC_DOMAIN in .env}"
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${EDGE_BIND_IP:-0.0.0.0}:80:80"
+      - "${EDGE_BIND_IP:-0.0.0.0}:443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/acme.sh:/docker-entrypoint.d/05-prepare-acme-state.sh:ro
+      - ./web:/usr/share/nginx/html/theme:ro
+      - acme_state:/var/cache/nginx/acme
+    networks:
+      - page
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS --max-time 3 --resolve \"$${SUB_PUBLIC_DOMAIN}:443:127.0.0.1\" \"https://$${SUB_PUBLIC_DOMAIN}/healthz\" >/dev/null"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+networks:
+  page:
+    driver: bridge
+
+volumes:
+  acme_state:
+    name: "${COMPOSE_PROJECT_NAME:-remnawave-subscription-page}_nginx_acme"
