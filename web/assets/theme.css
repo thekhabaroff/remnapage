@@ -1,0 +1,291 @@
+/* Оформление страницы подписки: цвета, шрифт и элементы интерфейса. */
+@font-face{font-family:'Exo 2';font-style:normal;font-weight:400;font-display:swap;src:url('./exo2-400.ttf') format('truetype')}
+@font-face{font-family:'Exo 2';font-style:normal;font-weight:500;font-display:swap;src:url('./exo2-500.ttf') format('truetype')}
+@font-face{font-family:'Exo 2';font-style:normal;font-weight:600;font-display:swap;src:url('./exo2-600.ttf') format('truetype')}
+@font-face{font-family:'Exo 2';font-style:normal;font-weight:700;font-display:swap;src:url('./exo2-700.ttf') format('truetype')}
+:root:root{
+ --subpage-font:'Exo 2',-apple-system,BlinkMacSystemFont,sans-serif;
+ --accent:var(--subpage-accent,#00b7d1);--text:#e2e8f0;--text-secondary:#94a3b8;--subpage-border:color-mix(in srgb,var(--accent) 32%,transparent);
+ --mantine-font-family:var(--subpage-font)!important;--mantine-font-family-headings:var(--subpage-font)!important;
+ --mantine-color-body:#000!important;--mantine-color-text:var(--text)!important;--mantine-color-dimmed:var(--text-secondary)!important;
+ --mantine-color-default:#020609!important;--mantine-color-default-hover:#04151a!important;--mantine-color-default-border:var(--subpage-border)!important;
+ --mantine-primary-color-filled:color-mix(in srgb,var(--accent) 70%,black)!important;--mantine-primary-color-filled-hover:color-mix(in srgb,var(--accent) 85%,black)!important;
+ --mantine-primary-color-light:color-mix(in srgb,var(--accent) 12%,transparent)!important;--mantine-primary-color-light-color:var(--accent)!important;
+ --mantine-color-anchor:var(--accent)!important;--mantine-radius-default:6px!important;
+ color-scheme:dark;
+}
+html,body{min-height:100%;background:#000!important;color:var(--text)!important;font-family:var(--subpage-font)!important}
+body{isolation:isolate}
+/* Одна анимация прозрачности вместо поэтапного появления штатных блоков. */
+#root [class^="_page_"]{animation:none!important}
+html[data-subpage-theme-ready] body{animation:subpage-page-appear 380ms ease-out backwards}
+@keyframes subpage-page-appear{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){html[data-subpage-theme-ready] body{animation:none}}
+#root{position:relative;z-index:1;background:transparent!important}
+#subpage-subscription-background{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.75}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 20% 0%,color-mix(in srgb,var(--accent) 5.5%,transparent),transparent 55%),radial-gradient(ellipse at 90% 100%,color-mix(in srgb,var(--accent) 4%,transparent),transparent 55%)}
+:is(.mantine-AppShell-root,.mantine-AppShell-main,.mantine-Container-root){background:transparent!important}
+:is(.mantine-Text-root,.mantine-Title-root,.mantine-Button-root,.mantine-Input-input,.mantine-Accordion-label,.mantine-Tabs-tab,.mantine-Menu-item,.mantine-Badge-root){font-family:var(--subpage-font)!important}
+:is(.mantine-Paper-root,.mantine-Card-root,.mantine-Accordion-item){border:1px solid var(--subpage-border)!important;border-radius:8px!important;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 10%,#000),rgba(0,0,0,.94))!important;box-shadow:none!important;transition:border-color 160ms ease,box-shadow 160ms ease}
+:is(.mantine-Paper-root,.mantine-Card-root,.mantine-Accordion-item):hover{border-color:color-mix(in srgb,var(--accent) 55%,transparent)!important;box-shadow:0 0 12px color-mix(in srgb,var(--accent) 10%,transparent)!important}
+:is(.mantine-Button-root,.mantine-ActionIcon-root,.subpage-device-trigger,[class*="appsGrid"]>button){border:1px solid var(--subpage-border)!important;border-radius:6px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 15%,#020609),#020609)!important;color:var(--text)!important;box-shadow:inset 0 1px 0 #ffffff0d,0 1px 2px #0006!important;font-family:var(--subpage-font)!important;transition:border-color 160ms ease,box-shadow 160ms ease,background 160ms ease}
+.mantine-Button-root{min-height:36px;font-size:.8125rem!important;font-weight:600!important}
+:is(.mantine-Button-root,.mantine-ActionIcon-root,.subpage-device-trigger,[class*="appsGrid"]>button):not(:disabled):not([data-disabled]):hover{border-color:var(--accent)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 23%,#020609),#031015)!important;box-shadow:0 0 10px color-mix(in srgb,var(--accent) 15%,transparent)!important}
+:is(.mantine-Button-root,.mantine-ActionIcon-root,.subpage-device-trigger,[class*="appsGrid"]>button):is(:disabled,[data-disabled]){opacity:.45!important;cursor:not-allowed}
+/* Клавиатурный фокус обозначаем светлым фоном, без наружной рамки. */
+:root :is(button,a[href],input,select,textarea,[tabindex]):not(:disabled):not([aria-disabled=true]):focus-visible{outline:0!important;box-shadow:none!important;transition-property:background-color,color,border-color,filter,transform!important;background:color-mix(in srgb,var(--accent) 18%,#17252d)!important;color:var(--text)!important}
+:is(.mantine-Input-input,.mantine-Select-input,.mantine-Textarea-input){background:#000!important;border-color:var(--subpage-border)!important;color:var(--text)!important;border-radius:6px!important}
+:is(.mantine-Input-input,.mantine-Select-input,.mantine-Textarea-input):focus{border-color:var(--accent)!important}
+:is(.mantine-Modal-content,.mantine-Drawer-content,.mantine-Popover-dropdown,.mantine-Menu-dropdown,.mantine-Combobox-dropdown){background:#02090c!important;border:1px solid var(--subpage-border)!important;color:var(--text)!important}
+:is(.mantine-Modal-header,.mantine-Drawer-header){background:#000!important;border-bottom:1px solid var(--subpage-border);font-family:var(--subpage-font)!important}
+:is(.mantine-Modal-close,.mantine-Drawer-close){border:0!important;background:transparent!important;color:var(--text)!important}
+:is(.mantine-Modal-close,.mantine-Drawer-close):hover{color:#ff6b78!important}
+.mantine-Tabs-tab[data-active]{border-color:var(--accent)!important;color:var(--accent)!important}
+.mantine-Accordion-control:hover{background:color-mix(in srgb,var(--accent) 5.5%,transparent)!important}
+.mantine-Divider-root{border-color:var(--subpage-border)!important}
+a{color:var(--accent)}a:hover{color:color-mix(in srgb,var(--accent) 80%,white)}
+@media(max-width:760px),(pointer:coarse){.mantine-Button-root{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:0s!important}}
+/* Убираем исходный фон Remnawave, чтобы оставить только анимированный фон. */
+.animated-background{display:none!important}
+:is(header,.header-wrapper){background:color-mix(in srgb,var(--accent) 4%,#000)!important;border-bottom:1px solid var(--subpage-border)!important;backdrop-filter:blur(10px)}
+/* Значки ОС сохраняют штатное переключение инструкций Remnawave. */
+.subpage-os-control{width:auto!important;max-width:100%;flex-shrink:0}
+.subpage-os-control>.mantine-Input-wrapper,.subpage-os-control>.mantine-Input-label{display:none!important}
+.subpage-os-heading{flex-wrap:wrap!important;gap:12px!important}
+.subpage-os-picker{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:100%}
+.subpage-os-button{position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px!important;height:36px!important;min-width:36px!important;padding:7px!important;overflow:visible!important;cursor:pointer}
+.subpage-os-button>svg{width:22px;height:22px;flex:none}
+.subpage-os-button[aria-checked=true]{color:var(--accent)!important;border-color:var(--accent)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 25%,#020609),#031015)!important;box-shadow:inset 0 -2px 0 var(--accent),0 0 8px color-mix(in srgb,var(--accent) 13%,transparent)!important}
+.subpage-os-tooltip{display:none;position:absolute;z-index:30;top:calc(100% + 6px);left:50%;transform:translateX(-50%);padding:5px 8px;border:1px solid var(--subpage-border);border-radius:6px;background:#02090c;color:var(--text);font:500 12px/1.3 var(--subpage-font);white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px #0009}
+.subpage-os-button:focus-visible .subpage-os-tooltip{display:block}
+@media(hover:hover){.subpage-os-button:hover .subpage-os-tooltip{display:block}}
+@media(max-width:760px),(pointer:coarse){.subpage-os-control{width:100%!important}.subpage-os-picker{gap:4px}.subpage-os-button{width:44px!important;height:44px!important;min-width:44px!important}}
+@media(max-width:360px){.subpage-os-picker{display:grid;grid-template-columns:repeat(3,44px);gap:6px}}
+
+/* Заголовок заменяет центрированный выбор устройств с раскрытием названия. */
+.subpage-os-heading{justify-content:center!important}
+.subpage-os-heading>.mantine-Title-root{display:none!important}
+.subpage-os-control{width:100%!important;min-width:0}
+.subpage-os-picker{display:flex!important;justify-content:center;flex-wrap:wrap;gap:6px}
+.subpage-os-button{width:auto!important;flex:none;transition:background 160ms,border-color 160ms!important}
+.subpage-os-label{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;font:600 13px/1.2 var(--subpage-font);transition:max-width 180ms,opacity 180ms,margin 180ms}
+.subpage-os-button[aria-checked=true] .subpage-os-label{max-width:130px;margin-inline-start:7px;opacity:1}
+[data-subpage-step]::before{content:attr(data-subpage-step);display:inline-block;margin-inline-end:8px;color:var(--accent);font:600 12px/1.5 var(--subpage-font)}
+.subpage-header-actions{display:flex!important;align-items:center;justify-content:flex-end;gap:8px!important;flex-wrap:wrap}
+html{scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 65%,#94a3b8) #02090c}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 65%,#94a3b8) #02090c}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#02090c;border-radius:8px}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--accent) 65%,#94a3b8);border:2px solid #02090c;border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+.header-wrapper{position:relative;z-index:10}
+@media(max-width:460px){.header-wrapper>.mantine-Container-root>.mantine-Group-root{justify-content:center;gap:12px}.subpage-header-actions{justify-content:center}}
+
+:root:root{--mantine-color-cyan-4:var(--accent);--mantine-color-cyan-5:var(--accent);--mantine-color-cyan-6:var(--accent);--mantine-color-cyan-7:var(--accent)}
+[class*="appButtonActive"] [class*="appName"]{color:var(--accent)!important}
+
+/* Выбор устройства: подпись слева, список с иконками справа. */
+.subpage-os-heading{justify-content:space-between!important;flex-wrap:nowrap!important;gap:12px!important}
+.subpage-device-prompt{font:600 14px/1.4 var(--subpage-font);color:var(--text);min-width:0}
+.subpage-os-control{width:auto!important;flex:0 0 150px;max-width:55%}
+.subpage-os-picker{display:block!important;position:relative}
+.subpage-device-trigger{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:8px 10px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 15%,#020609),#020609);border:1px solid var(--subpage-border);border-radius:6px;color:var(--text);font:600 13px/1.3 var(--subpage-font);text-align:start;cursor:pointer}
+.subpage-device-icon,.subpage-device-icon svg{display:block;width:21px;height:21px;flex:none;color:var(--accent)}
+.subpage-device-value{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subpage-device-arrow{display:flex;align-items:center;justify-content:center;flex:none;width:16px;height:16px;color:var(--accent);transition:transform 160ms ease}
+.subpage-device-arrow svg{display:block;width:16px;height:16px}
+.subpage-device-trigger[aria-expanded=true] .subpage-device-arrow{transform:rotate(180deg)}
+.subpage-device-options{position:absolute;z-index:20;inset-inline-end:0;top:calc(100% + 5px);width:100%;min-width:0;max-height:300px;overflow:hidden;overscroll-behavior:contain;padding:4px;background:#02090c;border:1px solid var(--subpage-border);border-radius:6px;box-shadow:0 8px 24px #0009}
+.subpage-device-options.is-above{top:auto;bottom:calc(100% + 5px)}
+.subpage-device-options.is-open.is-scrollable{overflow-y:auto}
+.mantine-Card-root:has(.subpage-device-options:not([hidden])){overflow:visible!important;z-index:21}
+.subpage-device-options[hidden]{display:none}
+.subpage-device-options .subpage-os-button{display:flex;justify-content:flex-start;width:100%!important;height:auto!important;min-height:40px;padding:8px!important;gap:8px;background:transparent;border:0;border-radius:4px;color:var(--text);font:500 13px/1.3 var(--subpage-font);text-align:start;cursor:pointer}
+.subpage-device-options .subpage-os-label{max-width:none;opacity:1;margin:0;overflow:visible}
+.subpage-device-options .subpage-os-button:is(:hover,:focus-visible,[aria-selected=true]){background:color-mix(in srgb,var(--accent) 15%,#020609);color:var(--accent);outline:0}
+.subpage-device-options .subpage-os-button:disabled{opacity:.4;cursor:default}
+/* html резервирует скроллбар; правило сильнее позднего стиля react-remove-scroll. */
+html body[data-scroll-locked]{margin-right:0!important;padding-right:0!important;--removed-body-scroll-bar-size:0px!important}
+.mantine-Modal-body{padding-top:16px!important}
+@media(max-width:360px){.subpage-device-prompt{font-size:13px}.subpage-os-control{flex-basis:132px;max-width:52%}.subpage-device-trigger{gap:6px;padding-inline:8px}}
+/* Разделитель — элемент flex-контейнера перед последней кнопкой. */
+.mantine-Modal-body:has(img[src^="data:image/svg+xml"]) > .mantine-Stack-root::after{content:'';order:1;align-self:stretch;border-top:1px solid var(--subpage-border)}
+.mantine-Modal-body:has(img[src^="data:image/svg+xml"]) > .mantine-Stack-root > .mantine-Button-root:last-child{order:2}
+
+/* Общие цвета меню устройств, языка и темы. */
+:root{--subpage-menu-hover:color-mix(in srgb,var(--accent) 15%,#020609)}
+.mantine-Menu-dropdown{padding:4px!important;border-radius:6px!important;box-shadow:0 8px 24px #0009!important}
+.mantine-Menu-item{min-height:40px;padding:8px!important;border-radius:4px!important;background:transparent!important;color:var(--text)!important;font:500 13px/1.3 var(--subpage-font)!important}
+.mantine-Menu-item:is(:hover,:focus-visible,[data-hovered]),.subpage-device-options .subpage-os-button:is(:hover,:focus-visible,[aria-selected=true]){background:var(--subpage-menu-hover)!important;color:var(--accent)!important}
+/* В теме используется обычная стрелка, в том числе над ссылками и кнопками. */
+:is(button,a,select,[role=button],[role=combobox],[role=option],[role=menuitem]){cursor:default!important}
+
+/* Шаги и выбранное приложение используют акцент, а не исходные цвета Remnawave. */
+.mantine-Card-root:has(.subpage-os-heading) .mantine-ThemeIcon-root{color:var(--accent)!important;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 20%,#020609),color-mix(in srgb,var(--accent) 9%,#020609))!important;border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)!important;box-shadow:inset 0 0 20px color-mix(in srgb,var(--accent) 15%,transparent)!important}
+.mantine-Timeline-root{--tl-color:var(--accent)!important}
+
+/* Название по центру, оригинальный логотип приложения фоном справа. */
+[class*="appsGrid"]{display:flex!important;flex-wrap:wrap!important;justify-content:center;gap:8px!important;width:100%;box-sizing:border-box;margin-inline:0;padding:0;border:0;background:transparent;overflow:visible!important}
+[class*="appsGrid"]>button{position:relative;display:flex;flex:0 1 152px;align-items:center;justify-content:center;gap:8px;min-width:0;height:36px!important;padding:0 10px!important;overflow:hidden!important;font:600 13px/1.3 var(--subpage-font)}
+[class*="appsGrid"]>[class*="appButtonActive"]{border-color:var(--accent)!important;color:var(--accent)!important}
+[class*="appsGrid"] [class*="appName"]{position:relative;z-index:1;display:block;flex:0 1 auto;min-width:0;margin:0;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;text-transform:uppercase;transform:translateY(-.5px);font:700 calc(var(--subpage-choice-font,13px) + 3px)/1 var(--subpage-font)!important}
+[class*="featuredBadge"]{position:absolute!important;inset:auto!important;top:2px!important;left:4px!important;display:block!important;width:auto!important;height:14px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;opacity:1!important;color:#fb923c!important;font:700 12px/14px var(--subpage-font)!important;white-space:nowrap;pointer-events:none;z-index:1}
+/* Используем оригинальные SVG из конфигурации приложения. */
+[class*="appsGrid"]>button>[class*="bgIcon"]{display:block!important;position:absolute;inset:auto -8px auto auto;top:50%;width:56px;height:56px;transform:translateY(-50%);color:inherit;opacity:.07!important;pointer-events:none;mask-image:none;-webkit-mask-image:none}
+[class*="appsGrid"]>button>[class*="bgIcon"] svg{display:block;width:100%;height:100%}
+
+/* Короткая подпись со стрелкой одинакова на телефоне и компьютере. */
+.subpage-device-prompt{display:flex;align-items:center;gap:8px;flex:1;font-weight:600}
+.subpage-device-copy{min-width:0}
+.subpage-device-choice{font-weight:600}
+.subpage-device-hint-arrow{display:flex;flex:none;align-items:center;justify-content:center;width:20px;height:20px;color:var(--accent);margin-inline-start:0}
+.subpage-device-hint-arrow svg{display:block;width:20px;height:20px}
+@media(max-width:600px){
+ [class*="appsGrid"]>button{flex-basis:calc(50% - 4px)}
+ .subpage-os-heading{display:grid!important;grid-template-columns:minmax(0,1fr) 150px;gap:12px!important;align-items:center}
+ .subpage-device-prompt{display:flex;gap:6px;grid-column:1;grid-row:1}
+ .subpage-device-copy{display:block}
+ .subpage-device-choice{display:block;font:600 14px/1.4 var(--subpage-font)}
+ .subpage-device-choice::first-letter{text-transform:uppercase}
+ .subpage-os-control{grid-column:2;grid-row:1;max-width:none;width:100%!important}
+}
+@media(max-width:360px){.subpage-os-heading{grid-template-columns:minmax(0,1fr) 132px;gap:8px!important}.subpage-device-choice{font-size:13px}}
+
+/* Выбор языка и темы повторяет колёса PublicHeader Manager. */
+@property --subpage-accent{syntax:'<color>';inherits:true;initial-value:#00B7D1}
+html.subpage-theme-transitioning *,html.subpage-theme-transitioning *::before,html.subpage-theme-transitioning *::after{transition-duration:0s!important;transition-delay:0s!important}
+.header-wrapper{--subpage-header-surface:color-mix(in srgb,var(--accent) 3%,#0b1014);--subpage-header-hover:color-mix(in srgb,var(--accent) 32%,#0b1014);background:#000!important;backdrop-filter:none!important}
+.subpage-header-actions{flex-wrap:nowrap;gap:8px!important}
+.subpage-native-language,.subpage-native-language-menu{display:none!important}
+.subpage-preference-wheel{position:relative;flex:0 0 40px;width:40px;height:40px;--subpage-wheel-size:40px;z-index:1}
+.subpage-preference-wheel.open,.subpage-preference-wheel:has(.subpage-wheel-moving){z-index:50}
+.subpage-wheel-menu{position:absolute;inset:0 0 auto;display:flex;flex-direction:column;max-height:var(--subpage-wheel-size);overflow:hidden;border:1px solid var(--subpage-border);border-radius:8px;background:var(--subpage-header-surface);box-shadow:none;box-sizing:content-box;transition:max-height .35s cubic-bezier(.4,0,.2,1),color .18s ease,background-color .18s ease,border-color .18s ease;scrollbar-width:none;overscroll-behavior:contain}
+.subpage-wheel-menu::-webkit-scrollbar{display:none}
+.subpage-preference-wheel.open .subpage-wheel-menu{max-height:var(--subpage-wheel-room,450px);overflow-y:auto;border-color:var(--accent)}
+.subpage-preference-wheel:is(:hover,:focus-within) .subpage-wheel-menu{border-color:var(--accent)}
+.subpage-wheel-option{display:flex;flex:0 0 var(--subpage-wheel-size);align-items:center;justify-content:center;width:100%;min-height:var(--subpage-wheel-size);height:var(--subpage-wheel-size);padding:0;box-sizing:border-box;border:0;border-radius:0;background:transparent;color:var(--text-secondary);font:500 13px/1 var(--subpage-font);outline:none!important;box-shadow:none!important;transition:background-color .18s ease,color .18s ease}
+.subpage-wheel-option:not(:first-child){pointer-events:none}
+.subpage-preference-wheel.open .subpage-wheel-option{pointer-events:auto}
+/* Наведение и фокус заметны в каждой теме; цвет значка палитры не подменяется. */
+.subpage-wheel-menu:not(.subpage-wheel-moving)>.subpage-wheel-option:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible){background:var(--subpage-header-hover)!important;color:var(--accent)}
+.subpage-wheel-menu:not(.subpage-wheel-moving)>.subpage-wheel-option:not(:disabled):not([aria-disabled=true]):is(:hover,:focus-visible)>:is(.subpage-theme-color,.subpage-flag,.subpage-language-code){filter:brightness(1.12) drop-shadow(0 0 3px color-mix(in srgb,var(--accent) 55%,transparent))}
+.subpage-wheel-option:is(:disabled,[aria-disabled=true]){pointer-events:none!important;opacity:.45}
+.subpage-flag{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:15px;overflow:hidden;border-radius:2px;line-height:0}
+.subpage-flag svg{display:block;width:100%;height:100%}
+.subpage-flag-emoji{height:22px;font-size:22px;line-height:1}
+.subpage-language-code{font-size:11px;color:var(--accent)}
+.subpage-theme-color{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px}
+.subpage-theme-color svg{display:block;width:100%;height:100%}
+.subpage-wheel-copy{position:absolute;left:0;right:0;pointer-events:none!important}
+.subpage-wheel-menu.subpage-wheel-moving{overflow:hidden!important;pointer-events:none}
+.subpage-wheel-moving .subpage-wheel-option{will-change:transform;pointer-events:none!important}
+.mantine-Popover-dropdown:not(.subpage-native-language-menu),.mantine-Combobox-dropdown{animation:subpage-menu-appear .28s cubic-bezier(.22,1,.36,1);transform-origin:top right}
+.subpage-device-options{max-height:0;opacity:0;padding-block:0;border-color:transparent;pointer-events:none;transition:max-height .28s cubic-bezier(.22,1,.36,1),opacity .2s ease,padding .28s cubic-bezier(.22,1,.36,1),border-color .18s ease}
+.subpage-device-options.is-open{max-height:var(--subpage-device-room,300px);opacity:1;padding-block:4px;border-color:var(--subpage-border);pointer-events:auto}
+@keyframes subpage-menu-appear{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px),(pointer:coarse){.subpage-preference-wheel{width:44px;height:44px;flex-basis:44px;--subpage-wheel-size:44px}}
+@media(prefers-reduced-motion:reduce){.subpage-wheel-menu,.subpage-wheel-option,.subpage-device-options{transition:none!important}.subpage-device-options,.mantine-Popover-dropdown,.mantine-Combobox-dropdown{animation:none!important}}
+
+/* На телефоне название бренда освобождает место логотипу и действиям. */
+@media(max-width:760px){
+ .subpage-header-brand>.mantine-Title-root{display:none!important}
+ .subpage-header-brand{flex:none;min-width:0;gap:0}
+ .subpage-header-brand>img{max-width:44px;object-fit:contain}
+ .header-wrapper>.mantine-Container-root>.mantine-Group-root{flex-wrap:nowrap;justify-content:space-between;gap:12px}
+}
+
+/* Кнопка и QR остаются в одной строке без переноса React-элементов. */
+.subpage-qr-actions{column-gap:0!important;row-gap:8px!important;--subpage-qr-size:36px}
+.subpage-qr-actions>.subpage-has-qr{margin-inline-end:calc(var(--subpage-qr-size) + 16px);max-width:calc(100% - var(--subpage-qr-size) - 16px)}
+.subpage-guide-qr{display:inline-flex;align-items:center;justify-content:center;width:var(--subpage-qr-size);height:var(--subpage-qr-size);flex:0 0 var(--subpage-qr-size);margin-inline-start:calc(-1 * var(--subpage-qr-size) - 8px);margin-inline-end:8px;padding:7px;cursor:pointer}
+.subpage-guide-qr svg{width:21px;height:21px;flex:none}
+.subpage-qr-dialog{box-sizing:border-box;width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:22px;border:1px solid var(--subpage-border);border-radius:10px;background:linear-gradient(145deg,#031318,#000);color:var(--text);font-family:var(--subpage-font);box-shadow:0 20px 70px #000a}
+.subpage-qr-dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+.subpage-qr-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.subpage-qr-heading h2{margin:0;font-size:17px;font-weight:600;line-height:1.4}
+.subpage-qr-close{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;min-width:32px;padding:0;line-height:1;cursor:pointer}
+.subpage-qr-close>svg{display:block;flex:none;width:18px;height:18px}
+.subpage-qr-image{display:block;width:256px;max-width:100%;height:auto;margin:0 auto;border-radius:6px}
+.subpage-qr-dialog p{margin:16px 0 0;color:#94a3b8;font-size:13px;line-height:1.5;text-align:center}
+@media(max-width:760px),(pointer:coarse){.subpage-qr-actions{--subpage-qr-size:44px}}
+
+/* Небольшая серая панель выделяет выбор ОС, приложения сохраняют обычный фон. */
+.subpage-portal-guide{padding:0!important}
+.subpage-portal-guide>.mantine-Stack-root{gap:0!important}
+.subpage-os-heading{box-sizing:border-box;width:100%;padding:7px 12px!important;border:0;border-bottom:1px solid #29333d;border-radius:0;background:#171e24}
+.subpage-guide-heading{margin:0;font:400 14px/1.5 var(--subpage-font)}
+.subpage-portal-guide [class*="appsGrid"]{padding:12px 24px;border-bottom:1px solid var(--subpage-border)}
+.subpage-portal-guide .mantine-Timeline-root{padding:20px 24px 24px 48px!important}
+@media(max-width:760px){.subpage-portal-guide [class*="appsGrid"]{padding:12px}.subpage-portal-guide .mantine-Timeline-root{padding:18px 12px 18px 36px!important}}
+
+/* Выбор устройства и приложения — первые шаги общей инструкции. */
+.subpage-portal-guide{--subpage-step-space:18px;--subpage-step-title-size:14px;--subpage-step-label-size:11px;--subpage-choice-width:152px;--subpage-choice-height:36px;--subpage-choice-font:13px;--subpage-setup-axis:40px;--subpage-setup-half:16px;--subpage-os-padding-top:12px;--subpage-install-top:8px}
+.subpage-os-heading{display:grid!important;grid-template-columns:32px minmax(0,1fr);gap:8px 12px!important;padding:12px 24px!important;background:transparent;border-bottom:0}
+.subpage-device-prompt{grid-column:1/-1;grid-row:1;gap:12px;align-items:flex-start}
+.subpage-os-heading>.subpage-os-control{grid-column:2;grid-row:2;justify-self:start;width:min(var(--subpage-choice-width),calc((100% - 8px)/2))!important;max-width:100%}
+.subpage-setup-icon{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;border:1px solid var(--subpage-border);border-radius:50%;color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,#020609)}
+.subpage-setup-icon svg{width:18px;height:18px}
+.subpage-device-choice,.subpage-app-choice{display:block}
+.subpage-app-copy{min-width:0}
+.subpage-step-description{display:block;margin-top:5px;color:var(--text-secondary);font:400 14px/1.5 var(--subpage-font)}
+/* Общая типографика собственных заголовков и штатных шагов инструкции. */
+.subpage-portal-guide :is(.subpage-device-choice,.subpage-app-choice,.mantine-Timeline-itemTitle,.mantine-Timeline-itemTitle [class*="Text-root"]){font:600 var(--subpage-step-title-size)/1.4 var(--subpage-font)!important;color:var(--text)!important}
+.subpage-portal-guide :is(.subpage-device-choice,.subpage-app-choice,.mantine-Timeline-itemTitle)[data-subpage-step]::before{display:block;margin:0;font:600 var(--subpage-step-label-size)/1.4 var(--subpage-font)!important}
+.subpage-app-step{display:flex;align-items:flex-start;gap:12px;padding:10px 24px 8px}
+.subpage-portal-guide [class*="appsGrid"]{justify-content:flex-start;padding:0 24px 20px 68px;margin-bottom:0!important;border-bottom:0}
+.subpage-portal-guide [class*="appsGrid"]>button{flex-basis:min(var(--subpage-choice-width),calc((100% - 8px)/2))}
+.subpage-portal-guide :is(.subpage-device-trigger,[class*="appsGrid"]>button){box-sizing:border-box;height:var(--subpage-choice-height)!important;min-height:var(--subpage-choice-height)!important;padding:0 10px!important;gap:8px;font:600 var(--subpage-choice-font)/1.3 var(--subpage-font)!important}
+/* Скачивание, магазин и QR совпадают по высоте с выбором устройства и приложения. */
+.subpage-portal-guide .mantine-Button-root{box-sizing:border-box;height:var(--subpage-choice-height)!important;min-height:var(--subpage-choice-height)!important;padding-block:0!important}
+.subpage-portal-guide .subpage-qr-actions{--subpage-qr-size:var(--subpage-choice-height)}
+.subpage-portal-guide .subpage-guide-qr{box-sizing:border-box;min-width:var(--subpage-qr-size);min-height:var(--subpage-qr-size);padding:5px}
+.subpage-portal-guide .subpage-guide-qr svg{width:18px;height:18px}
+.subpage-portal-guide :is(.subpage-device-icon,.subpage-device-icon svg){width:18px;height:18px;color:inherit}
+.subpage-portal-guide :is(.subpage-device-arrow,.subpage-device-arrow svg){width:12px;height:12px}
+.subpage-portal-guide .subpage-device-options{box-sizing:border-box;inset-inline-start:0;inset-inline-end:auto;width:100%}
+.subpage-portal-guide .mantine-Timeline-root{--tl-bullet-size:32px!important;padding:8px 24px 24px 40px!important}
+.subpage-portal-guide .mantine-Timeline-item{padding-inline-start:28px!important}
+.subpage-portal-guide .mantine-Timeline-itemBody{padding-inline-start:0!important}
+.subpage-portal-guide .mantine-Timeline-itemBullet,.subpage-portal-guide .mantine-Timeline-itemBullet>.mantine-ThemeIcon-root{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
+/* Продолжаем линию штатной временной шкалы через выбор устройства и приложения. */
+.subpage-portal-guide:has(.mantine-Timeline-root) :is(.subpage-os-heading,.subpage-app-step,[class*="appsGrid"],.mantine-Timeline-root){position:relative}
+.subpage-portal-guide:has(.mantine-Timeline-root) :is(.subpage-os-heading,.subpage-app-step)::after,
+.subpage-portal-guide:has(.mantine-Timeline-root) :is(.subpage-app-step,[class*="appsGrid"],.mantine-Timeline-root)::before{content:"";position:absolute;left:calc(var(--subpage-setup-axis) - 1px);width:2px;background:var(--accent);pointer-events:none}
+.subpage-portal-guide:has(.mantine-Timeline-root) .subpage-os-heading::after{top:calc(var(--subpage-os-padding-top) + var(--subpage-setup-half));bottom:0}
+.subpage-portal-guide:has(.mantine-Timeline-root) .subpage-app-step::before{top:0;height:calc(10px + var(--subpage-setup-half))}
+.subpage-portal-guide:has(.mantine-Timeline-root) .subpage-app-step::after{top:calc(10px + var(--subpage-setup-half));bottom:0}
+.subpage-portal-guide:has(.mantine-Timeline-root) [class*="appsGrid"]::before{top:0;bottom:0}
+.subpage-portal-guide .mantine-Timeline-root::before{top:0;height:var(--subpage-install-top)}
+@media(max-width:760px){
+ .subpage-portal-guide{--subpage-step-space:16px;--subpage-step-title-size:13px;--subpage-step-label-size:10px;--subpage-choice-width:132px;--subpage-choice-height:32px;--subpage-choice-font:12px;--subpage-setup-axis:26px;--subpage-setup-half:14px;--subpage-os-padding-top:10px;--subpage-install-top:4px}
+ .subpage-os-heading{grid-template-columns:28px minmax(0,1fr);gap:8px!important;padding:10px 12px 8px!important}
+ .subpage-device-prompt,.subpage-app-step{gap:8px}
+ .subpage-setup-icon{flex-basis:28px;width:28px;height:28px}
+ .subpage-setup-icon svg{width:16px;height:16px}
+ .subpage-step-description{font-size:12px}
+ .subpage-app-step{padding:10px 12px 6px}
+ .subpage-portal-guide [class*="appsGrid"]{justify-content:flex-start;gap:8px!important;padding:0 12px 18px 48px}
+ .subpage-portal-guide .mantine-Timeline-root{--tl-bullet-size:28px!important;padding:4px 12px 12px 27px!important}
+ .subpage-portal-guide .mantine-Timeline-item{padding-inline-start:21px!important;padding-bottom:6px!important}
+ .subpage-portal-guide .mantine-Timeline-itemBody{padding-inline-start:0!important}
+ .subpage-portal-guide .mantine-Timeline-itemBullet{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important}
+ .subpage-portal-guide .mantine-Timeline-itemBullet>.mantine-ThemeIcon-root{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important}
+ .subpage-portal-guide .mantine-Timeline-itemBullet svg{width:17px!important;height:17px!important}
+ .subpage-portal-guide .mantine-Timeline-itemTitle{margin-bottom:4px!important}
+ .subpage-portal-guide .mantine-Timeline-itemContent .mantine-Text-root{font-size:12px!important;line-height:1.5!important}
+ .subpage-portal-guide .mantine-Timeline-item+.mantine-Timeline-item{margin-top:var(--subpage-step-space)!important}
+ .subpage-portal-guide .mantine-Timeline-item:not(:last-child)::before{bottom:calc(0px - var(--subpage-step-space))}
+ .subpage-portal-guide .mantine-Button-root{font-size:12px!important;padding-inline:10px!important}
+ .subpage-portal-guide>.subpage-guide-heading{padding:9px 12px}
+ .subpage-portal-guide>.subpage-guide-heading h2{font-size:13px}
+}
+/* На узком телефоне оставляем место названию ОС между иконкой и стрелкой. */
+@media(max-width:360px){
+ .subpage-portal-guide :is(.subpage-device-trigger,[class*="appsGrid"]>button){padding-inline:6px!important;gap:4px}
+ .subpage-portal-guide :is(.subpage-device-icon,.subpage-device-icon svg){width:16px;height:16px;flex-basis:16px}
+ .subpage-portal-guide :is(.subpage-device-arrow,.subpage-device-arrow svg){width:10px;height:10px}
+ .subpage-portal-guide .subpage-device-options .subpage-os-button{gap:4px;padding:4px!important}
+ .subpage-portal-guide .subpage-device-options .subpage-os-button>svg{width:18px;height:18px;flex:none}
+ .subpage-portal-guide .subpage-device-options .subpage-os-label{min-width:0;white-space:normal;font-size:12px}
+}
