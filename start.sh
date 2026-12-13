@@ -151,7 +151,7 @@ sync_nginx_config() {
 
     server_name_count=$(grep -F -c "server_name $domain;" "$tmp_nginx" || true)
     upstream_count=$(grep -F -c "subscription-page:$app_port;" "$tmp_nginx" || true)
-    [ "$server_name_count" -eq 2 ] || fail 'не удалось обновить server_name в nginx/nginx.conf'
+    [ "$server_name_count" -eq 1 ] || fail 'не удалось обновить server_name в nginx/nginx.conf'
     [ "$upstream_count" -eq 1 ] || fail 'не удалось обновить порт subscription-page в nginx/nginx.conf'
 
     chmod 644 "$tmp_nginx"
