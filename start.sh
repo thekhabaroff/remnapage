@@ -273,6 +273,14 @@ else
     validate_prefix "$custom_sub_prefix"
 fi
 
+if [ "$(id -u)" -eq 0 ]; then
+    sh "$project_dir/web/placeholder.sh"
+elif command -v sudo >/dev/null 2>&1; then
+    sudo sh "$project_dir/web/placeholder.sh"
+else
+    fail 'для установки сайта-заглушки нужен root или sudo'
+fi
+
 sync_nginx_config
 unset COMPOSE_PROJECT_NAME SUB_PUBLIC_DOMAIN EDGE_BIND_IP APP_PORT
 unset REMNAWAVE_PANEL_URL REMNAWAVE_API_TOKEN TRUST_PROXY CUSTOM_SUB_PREFIX

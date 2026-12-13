@@ -73,8 +73,9 @@ services:
       - "${EDGE_BIND_IP:-0.0.0.0}:443:443"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - /var/www/html:/srv:ro
       - ./nginx/acme.sh:/docker-entrypoint.d/05-prepare-acme-state.sh:ro
-      - ./web:/usr/share/nginx/html/theme:ro
+      - ./web/assets:/usr/share/nginx/html/theme:ro
       - acme_state:/var/cache/nginx/acme
     networks:
       - page
