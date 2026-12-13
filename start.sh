@@ -6,6 +6,7 @@ cd "$project_dir"
 
 tmp_env=
 tmp_nginx=
+tmp_install=
 stty_state=
 cleanup() {
     if [ -n "$stty_state" ]; then
@@ -13,6 +14,7 @@ cleanup() {
     fi
     [ -z "$tmp_env" ] || rm -f "$tmp_env"
     [ -z "$tmp_nginx" ] || rm -f "$tmp_nginx"
+    [ -z "$tmp_install" ] || rm -rf -- "$tmp_install"
 }
 trap cleanup 0
 trap 'exit 130' INT
@@ -21,6 +23,50 @@ trap 'exit 143' TERM
 fail() {
     printf 'Ошибка: %s\n' "$1" >&2
     exit 1
+}
+
+install_project() {
+    install_dir=${REMNAPAGE_INSTALL_DIR:-/opt/remnapage}
+    archive_url=${REMNAPAGE_ARCHIVE_URL:-https://github.com/thekhabaroff/remnapage/archive/refs/heads/master.tar.gz}
+
+    case "$install_dir" in
+        /*) ;;
+        *) fail 'путь установки должен быть абсолютным' ;;
+    esac
+    [ ! -e "$install_dir" ] && [ ! -L "$install_dir" ] || fail "каталог уже существует: $install_dir; существующая установка не изменена"
+    command -v curl >/dev/null 2>&1 || fail 'не найден curl'
+    command -v tar >/dev/null 2>&1 || fail 'не найден tar'
+
+    parent=$(dirname -- "$install_dir")
+    mkdir -p "$parent" || fail "не удалось создать $parent"
+    tmp_install=$(mktemp -d "$parent/.remnapage-install.XXXXXX") || fail 'не удалось создать временную папку'
+    mkdir "$tmp_install/site" || fail 'не удалось подготовить папку проекта'
+
+    printf 'Скачиваю рабочие файлы Remnapage...\n'
+    curl --silent --show-error --fail --location --connect-timeout 10 --max-time 120 \
+        --retry 2 --retry-delay 1 -o "$tmp_install/source.tar.gz" "$archive_url" || fail 'не удалось скачать архив'
+    tar -tzf "$tmp_install/source.tar.gz" > "$tmp_install/files.txt" || fail 'не удалось прочитать архив'
+    archive_root=$(sed -n '1{s@/.*@@;p;}' "$tmp_install/files.txt")
+    case "$archive_root" in
+        ''|.|..|*[!A-Za-z0-9._-]*) fail 'некорректная структура архива' ;;
+    esac
+
+    tar -xzf "$tmp_install/source.tar.gz" -C "$tmp_install/site" --strip-components=1 \
+        "$archive_root/start.sh" "$archive_root/compose.yaml" "$archive_root/api.cjs" \
+        "$archive_root/nginx/nginx.conf" "$archive_root/nginx/acme.sh" \
+        "$archive_root/web/placeholder.sh" "$archive_root/web/assets" || fail 'не удалось извлечь рабочие файлы'
+
+    for path in start.sh compose.yaml api.cjs nginx/nginx.conf nginx/acme.sh web/placeholder.sh web/assets/boot.js web/assets/theme.js web/assets/theme.css web/assets/flags; do
+        [ -e "$tmp_install/site/$path" ] || fail "в архиве отсутствует $path"
+    done
+    chmod +x "$tmp_install/site/start.sh" "$tmp_install/site/nginx/acme.sh"
+
+    # mkdir атомарно резервирует целевой каталог при одновременных установках.
+    mkdir -- "$install_dir" || fail "не удалось создать $install_dir; существующая установка не изменена"
+    cp -R "$tmp_install/site/." "$install_dir/" || fail "не удалось скопировать файлы; проверьте неполную установку в $install_dir"
+    chmod +x "$install_dir/start.sh" "$install_dir/nginx/acme.sh"
+    printf 'Рабочие файлы установлены в %s\n' "$install_dir"
+    project_dir=$install_dir
 }
 
 prompt_required() {
@@ -173,6 +219,11 @@ case "${1:-}" in
     --configure) configure=1 ;;
     *) fail 'использование: ./start.sh [--configure]' ;;
 esac
+
+if [ ! -f "$project_dir/compose.yaml" ]; then
+    install_project
+    cd "$project_dir"
+fi
 
 if [ -e .env ]; then
     chmod 600 .env
