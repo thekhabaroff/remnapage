@@ -226,7 +226,7 @@ if [ "$configure" -eq 1 ]; then
     validate_domain "$domain"
 
     bind_ip_default=${existing_bind_ip:-0.0.0.0}
-    prompt_default 'IPv4 для публикации портов 80/443' "$bind_ip_default"
+    prompt_default 'IPv4 для публикации порта 443' "$bind_ip_default"
     bind_ip=$REPLY
     validate_bind_ip "$bind_ip"
 
